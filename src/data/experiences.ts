@@ -1,35 +1,39 @@
-export interface WorkExperience {
-    id: number;
-    position: string;
-    company: string;
-    timeFrame: string;
-    technologies: string[];
-    description?: string;
+export interface Experience {
+  id: string;
+  role: string;
+  organization: string;
+  period: string;
+  summary: string;
+  highlights: string[];
+  technologies: string[];
 }
 
-export const experiences: WorkExperience[] = [
-    {
-      id: 1,
-      position: "Senior Frontend Developer",
-      company: "Tech Corp",
-      timeFrame: "2022 - Present",
-      technologies: ["React", "TypeScript", "Tailwind"],
-      description: "Led frontend development efforts for multiple high-impact projects, focusing on performance optimization and component reusability."
-    },
-    {
-      id: 2,
-      position: "Full Stack Developer",
-      company: "Digital Solutions",
-      timeFrame: "2020 - 2022",
-      technologies: ["Node.js", "Express", "MongoDB"],
-      description: "Developed and maintained full-stack applications, implementing RESTful APIs and improving database performance."
-    },
-    {
-      id: 3,
-      position: "Junior Developer",
-      company: "Startup Inc",
-      timeFrame: "2018 - 2020",
-      technologies: ["JavaScript", "HTML", "CSS"],
-      description: "Collaborated on frontend development tasks and learned modern web development practices in an agile environment."
-    }
-  ];
+/** Sample roles. Use organizations and results you can verify. */
+export const experiences: Experience[] = [
+  {
+    id: 'ai-engineer',
+    role: 'AI Engineer',
+    organization: 'Sample company',
+    period: '2024 — Present',
+    summary: 'Build agentic features and the integration layer that lets them call existing product APIs safely.',
+    highlights: [
+      'Shipped a tool-using assistant with a fixed action list and a human handoff.',
+      'Added an evaluation set for tool choice, citation, and abstention before each prompt change.',
+      'Kept credentials and business rules in application code, outside the model.',
+    ],
+    technologies: ['Python', 'TypeScript', 'Tool calling', 'RAG', 'Evaluation'],
+  },
+  {
+    id: 'software-engineer',
+    role: 'Software Engineer',
+    organization: 'Sample company',
+    period: '2021 — 2024',
+    summary: 'Built and integrated services that later became the systems AI features had to call.',
+    highlights: [
+      'Designed APIs used by internal tools, with validation, auth, and an audit trail.',
+      'Connected two operational systems through a queue so retries did not double-apply changes.',
+      'Documented failure modes with the team that owned the downstream workflow.',
+    ],
+    technologies: ['TypeScript', 'Python', 'REST', 'SQL', 'Queues'],
+  },
+];

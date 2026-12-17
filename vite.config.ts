@@ -1,32 +1,38 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { VitePWA } from 'vite-plugin-pwa';
+
+declare const process: {
+  env: Record<string, string | undefined>;
+};
+
+/**
+ * Local dev uses `/`. GitHub Actions sets GITHUB_REPOSITORY, so a project
+ * site such as desims/portfolio is built with base `/portfolio/`.
+ * A user site (`*.github.io`) stays at `/`. Override with BASE_PATH.
+ */
+function resolveBase(): string {
+  const fromEnv = process.env.BASE_PATH?.trim();
+  if (fromEnv) {
+    const withLeadingSlash = fromEnv.startsWith('/') ? fromEnv : `/${fromEnv}`;
+    return withLeadingSlash.endsWith('/') ? withLeadingSlash : `${withLeadingSlash}/`;
+  }
+
+  const repo = process.env.GITHUB_REPOSITORY?.split('/')[1];
+  if (!repo || repo.endsWith('.github.io')) return '/';
+  return `/${repo}/`;
+}
 
 export default defineConfig({
-  plugins: [
-    react(),
-    VitePWA({
-      registerType: 'autoUpdate',
-      manifest: false,
-      workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp}']
-      }
-    })
-  ],
+  base: resolveBase(),
+  plugins: [react()],
   build: {
     rollupOptions: {
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom'],
           animations: ['framer-motion'],
-        }
-      }
-    },
-    minify: 'terser',
-    terserOptions: {
-      compress: {
-        drop_console: true,
+        },
       },
     },
-  }
+  },
 });

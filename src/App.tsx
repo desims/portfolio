@@ -1,47 +1,45 @@
 import { HelmetProvider } from 'react-helmet-async';
-import Hero from './components/Hero';
-import TechStack from './components/TechStack';
-import Industries from './components/Industries';
-import Projects from './components/Projects';
+import { MotionConfig } from 'framer-motion';
+import About from './components/About';
+import CaseStudies from './components/CaseStudies';
+import Certifications from './components/Certifications';
 import Contact from './components/Contact';
-import SEO from './components/SEO';
 import Experience from './components/Experience';
-import ResumeDownload from './components/ResumeDownload';
-import Testimonials from './components/Testimonials';
+import Experiments from './components/Experiments';
+import Footer from './components/Footer';
+import Hero from './components/Hero';
+import Navbar from './components/Navbar';
+import Projects from './components/Projects';
+import SEO from './components/SEO';
+import Skills from './components/Skills';
 
 const App = () => {
   return (
     <HelmetProvider>
-      <SEO />
-    <div className="min-h-screen bg-white dark:bg-gray-900">
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 bg-white dark:bg-gray-900 bg-opacity-80 backdrop-blur-md z-50 border-b border-gray-200 dark:border-gray-700">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <span className="text-xl font-bold text-primary">Oritro</span>
-            <div className="hidden md:flex space-x-8">
-              <a href="#about" className="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition">About</a>
-              <a href="#tech" className="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition">Tech Stack</a>
-              <a href="#industries" className="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition">Industries</a>
-              <a href="#projects" className="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition">Projects</a>
-              <a href="#testimonials" className="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition">Testimonials</a>
-              <a href="#contact" className="text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition">Contact</a>
-            </div>
-          </div>
+      <MotionConfig reducedMotion="user">
+        <SEO />
+        <div className="min-h-screen bg-white dark:bg-gray-900">
+          <a
+            href="#content"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow"
+          >
+            Skip to content
+          </a>
+          <Navbar />
+          <main id="content" tabIndex={-1} className="outline-none">
+            <Hero />
+            <About />
+            <Projects />
+            <CaseStudies />
+            <Experience />
+            <Skills />
+            <Experiments />
+            <Certifications />
+            <Contact />
+          </main>
+          <Footer />
         </div>
-      </nav>
-
-      <main className="pt-16">
-        <Hero />
-        <TechStack />
-        <Industries />
-        <Experience />
-        <Projects />
-        <Testimonials />
-        <ResumeDownload />
-        <Contact />
-      </main>
-    </div>
+      </MotionConfig>
     </HelmetProvider>
   );
 };

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://iam.ioritro.com/sitemap.xml
+Sitemap: https://desims.github.io/portfolio/sitemap.xml
